@@ -1,0 +1,33 @@
+import React from "react";
+import { Preloader } from "@/components/Preloader";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { CustomCursor } from "@/components/CustomCursor";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { KineticMarquee } from "@/components/KineticMarquee";
+import { StrategyProcess } from "@/components/StrategyProcess";
+import { BentoStudio } from "@/components/BentoStudio";
+import { Projects } from "@/components/Projects";
+import { Testimonials } from "@/components/Testimonials";
+import { Contact } from "@/components/Contact";
+
+export default function HomePage() {
+  return (
+    <SmoothScroll>
+      <Preloader />
+      <ScrollProgress />
+      <CustomCursor />
+      <Navbar />
+      <main>
+        <Hero />
+        <KineticMarquee />
+        <StrategyProcess />
+        <BentoStudio />
+        <Projects />
+        <Testimonials />
+        <Contact />
+      </main>
+    </SmoothScroll>
+  );
+}

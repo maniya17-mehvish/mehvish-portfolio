@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #F6FBF8;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EAF5EF;
+  --text-main: #0F241D;
+  --text-muted: #4B665C;
+  --border-subtle: rgba(15, 36, 29, 0.1);
+  --accent: #0D7A56;
+  --accent-hover: #095E42;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(13, 122, 86, 0.1);
+  --dot-color: rgba(13, 122, 86, 0.16);
+}
+
+:root.dark {
+  --bg-page: #07110E;
+  --bg-surface: #0F1F1A;
+  --bg-elevated: #152922;
+  --text-main: #F4FAF7;
+  --text-muted: #95B0A6;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --accent: #10B981;
+  --accent-hover: #34D399;
+  --accent-contrast: #07110E;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --dot-color: rgba(110, 231, 183, 0.14);
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--border-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.dot-grid {
+  background-size: 28px 28px;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
