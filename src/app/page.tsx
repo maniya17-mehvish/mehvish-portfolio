@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { KineticMarquee } from "@/components/KineticMarquee";
 import { StrategyProcess } from "@/components/StrategyProcess";
 import { BentoStudio } from "@/components/BentoStudio";
+import { ExperienceSection } from "@/components/ExperienceSection";
 import { Projects } from "@/components/Projects";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <KineticMarquee />
         <StrategyProcess />
         <BentoStudio />
+        <ExperienceSection />
         <Projects />
         <Testimonials />
         <Contact />

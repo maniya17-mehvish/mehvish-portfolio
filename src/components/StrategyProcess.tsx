@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Target, Compass, Cpu, Gauge, ArrowRight } from "lucide-react";
+import { EmeraldPrism3D } from "./EmeraldPrism3D";
 
 const PILLARS = [
   {
@@ -65,13 +72,55 @@ const PILLARS = [
 
 export function StrategyProcess() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 220, damping: 24 });
+  const sy = useSpring(my, { stiffness: 220, damping: 24 });
+
+  const rotateX = useTransform(sy, [-0.5, 0.5], [7, -7]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-8, 8]);
+
   const current = PILLARS[activeIdx];
   const ActiveIcon = current.icon;
 
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+    setGlare({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+    setGlare((g) => ({ ...g, active: false }));
+  };
+
   return (
-    <section id="strategy" className="relative overflow-hidden pt-20 pb-8">
+    <section
+      id="strategy"
+      className="relative scroll-mt-16 overflow-hidden pt-24 pb-8"
+    >
+      <div className="pointer-events-none absolute -right-28 -top-10 z-0 hidden lg:block">
+        <EmeraldPrism3D size={520} />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 text-center"
+        >
           <h2 className="text-3xl font-extrabold tracking-[0.06em] text-main uppercase sm:text-4xl">
             Digital Strategy
           </h2>
@@ -83,34 +132,44 @@ export function StrategyProcess() {
               Delivery Process
             </span>
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Pillar Selector */}
+          {/* Left Interactive Phase Rail */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               const isActive = idx === activeIdx;
               return (
-                <button
+                <motion.button
                   key={pillar.id}
                   type="button"
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.99 }}
                   onClick={() => setActiveIdx(idx)}
-                  className={`flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`relative flex items-center justify-between overflow-hidden rounded-2xl border p-4 text-left transition-all ${
                     isActive
-                      ? "border-accent bg-surface shadow-md"
+                      ? "border-accent bg-surface shadow-[0_14px_34px_-12px_rgba(13,122,86,0.28)]"
                       : "border-subtle bg-elevated/60 hover:border-accent/50"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5">
+                  {isActive && (
+                    <motion.span
+                      layoutId="strategy-active-bar"
+                      className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-accent"
+                    />
+                  )}
+
+                  <div className="flex items-center gap-3.5 pl-1">
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
                         isActive
-                          ? "bg-accent text-accent-contrast"
+                          ? "scale-105 bg-accent text-accent-contrast shadow-md"
                           : "bg-surface text-accent"
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-5 w-5" />
                     </span>
                     <div>
                       <span className="font-mono text-[10px] text-muted uppercase">
@@ -123,65 +182,111 @@ export function StrategyProcess() {
                   </div>
                   <ArrowRight
                     className={`h-4 w-4 transition-transform ${
-                      isActive ? "translate-x-0.5 text-accent" : "text-muted"
+                      isActive ? "translate-x-1 text-accent" : "text-muted"
                     }`}
                   />
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
-          {/* Right Interactive Strategy Detail Stage */}
-          <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-                className="flex h-full flex-col justify-between rounded-2xl border border-subtle bg-surface p-6 shadow-xs sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between border-b border-subtle pb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                        <ActiveIcon className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="font-mono text-[11px] text-accent uppercase">
-                          {current.subtitle}
-                        </p>
-                        <h3 className="text-xl font-bold text-main">
-                          {current.title}
-                        </h3>
+          {/* Right 3D Interactive Strategy Stage */}
+          <div style={{ perspective: 1200 }} className="lg:col-span-7">
+            <motion.div
+              ref={stageRef}
+              onMouseMove={handleMove}
+              onMouseLeave={handleLeave}
+              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+              className="relative h-full overflow-hidden rounded-3xl border border-subtle bg-surface p-6 shadow-[0_24px_60px_-18px_rgba(13,122,86,0.2)] sm:p-8"
+            >
+              {/* Cursor Specular Glare */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+                style={{
+                  opacity: glare.active ? 1 : 0,
+                  background: `radial-gradient(280px circle at ${glare.x}% ${glare.y}%, rgba(16, 185, 129, 0.14), transparent 70%)`,
+                }}
+              />
+
+              {/* Top Animated Pipeline Progress Bar */}
+              <div className="relative z-10 mb-6 flex items-center gap-3">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-elevated">
+                  <motion.div
+                    animate={{ width: `${((activeIdx + 1) / PILLARS.length) * 100}%` }}
+                    transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                    className="h-full rounded-full bg-accent"
+                  />
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-accent">
+                  {current.step} / 0{PILLARS.length}
+                </span>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  className="relative z-10 flex h-[calc(100%-2.5rem)] flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between border-b border-subtle pb-4">
+                      <div className="flex items-center gap-3.5">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-contrast shadow-md">
+                          <ActiveIcon className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <p className="font-mono text-[11px] font-semibold text-accent uppercase">
+                            {current.subtitle}
+                          </p>
+                          <h3 className="text-xl font-bold text-main sm:text-2xl">
+                            {current.title}
+                          </h3>
+                        </div>
                       </div>
+                      <span className="font-mono text-4xl font-extrabold text-accent/15 select-none">
+                        {current.step}
+                      </span>
                     </div>
-                    <span className="font-mono text-2xl font-bold text-accent/25">
-                      {current.step}
-                    </span>
+
+                    <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+                      {current.summary}
+                    </p>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-                    {current.summary}
-                  </p>
-                </div>
-
-                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  {current.metrics.map((m) => (
-                    <div
-                      key={m}
-                      className="rounded-xl border border-subtle bg-elevated p-3.5"
-                    >
-                      <span className="mb-1.5 block h-1.5 w-6 rounded-full bg-accent" />
-                      <p className="text-xs font-semibold leading-snug text-main">
-                        {m}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                  {/* Floating Z-Depth Deliverables */}
+                  <div
+                    style={{ transform: "translateZ(24px)" }}
+                    className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3"
+                  >
+                    {current.metrics.map((m, mIdx) => (
+                      <motion.div
+                        key={m}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: mIdx * 0.06 }}
+                        whileHover={{ y: -3 }}
+                        className="rounded-2xl border border-subtle bg-elevated p-4 shadow-2xs transition-colors hover:border-accent/50"
+                      >
+                        <motion.span
+                          initial={{ width: 0 }}
+                          animate={{ width: 24 }}
+                          transition={{ duration: 0.4, delay: 0.1 + mIdx * 0.08 }}
+                          className="mb-2 block h-1 rounded-full bg-accent"
+                        />
+                        <p className="text-xs font-semibold leading-snug text-main">
+                          {m}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
           </div>
         </div>
       </div>

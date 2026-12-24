@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -19,127 +19,7 @@ import {
   Compass,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-
-function ParticleCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-    let width = 0;
-    let height = 0;
-    const mouse = { x: -9999, y: -9999, active: false };
-    const particles: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      r: number;
-    }[] = [];
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      width = parent.clientWidth;
-      height = parent.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const init = () => {
-      particles.length = 0;
-      for (let i = 0; i < 42; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.5,
-          vy: (Math.random() - 0.5) * 0.5,
-          r: Math.random() * 2 + 1.2,
-        });
-      }
-    };
-
-    const onMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    };
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      const isDark = document.documentElement.classList.contains("dark");
-      const rgb = isDark ? "16, 185, 129" : "13, 122, 86";
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (mouse.active) {
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 140 && dist > 1) {
-            const f = (140 - dist) / 140;
-            p.x -= (dx / dist) * f * 1.2;
-            p.y -= (dy / dist) * f * 1.2;
-          }
-        }
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, 0.35)`;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(${rgb}, ${(1 - d / 120) * 0.18})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-      rafId = requestAnimationFrame(draw);
-    };
-
-    resize();
-    init();
-    draw();
-
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMove);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
-  );
-}
+import { LiquidGlass3D } from "./LiquidGlass3D";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -185,9 +65,9 @@ export function Hero() {
       ref={sectionRef}
       className="dot-grid relative flex min-h-[94vh] items-center overflow-hidden pt-24 pb-16"
     >
-      <ParticleCanvas />
+      <LiquidGlass3D />
 
-      {/* Subtle Ambient Glows */}
+      {/* Subtle Ambient Glow */}
       <motion.div
         aria-hidden="true"
         animate={{ scale: [1, 1.08, 1], x: [0, 20, 0] }}
@@ -286,7 +166,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 1.25 }}
-              className="mt-10 flex flex-wrap items-center gap-2 border-t border-subtle pt-6"
+              className="mt-8 flex flex-wrap items-center gap-2 pt-2"
             >
               <span className="mr-2 font-mono text-[11px] text-muted">
                 Quick Jump:
@@ -327,25 +207,25 @@ export function Hero() {
               onMouseMove={handleCardMove}
               onMouseLeave={handleCardLeave}
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative mx-auto w-full max-w-[500px] overflow-hidden rounded-3xl border border-accent/25 bg-surface shadow-[0_32px_80px_-18px_rgba(13,122,86,0.28)] lg:ml-auto"
+              className="relative mx-auto w-full max-w-[500px] rounded-3xl border border-accent/25 bg-surface shadow-[0_34px_85px_-18px_rgba(13,122,86,0.32)] lg:ml-auto"
             >
               {/* Cursor Specular Glare */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
+                className="pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-3xl transition-opacity duration-300"
                 style={{
                   opacity: glare.active ? 1 : 0,
-                  background: `radial-gradient(340px circle at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.22), transparent 70%)`,
+                  background: `radial-gradient(340px circle at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.24), transparent 70%)`,
                 }}
               />
 
               {/* Top Interactive Switcher Bar */}
-              <div className="relative z-20 flex items-center justify-between border-b border-subtle bg-elevated/95 px-4 py-3 backdrop-blur-md">
-                <div className="flex gap-1.5">
+              <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 rounded-t-3xl border-b border-subtle bg-elevated/95 px-3 py-2.5 backdrop-blur-md sm:px-4 sm:py-3">
+                <div className="flex gap-1 sm:gap-1.5">
                   <button
                     type="button"
                     onClick={() => setTab("profile")}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:gap-1.5 sm:px-3.5 sm:text-xs ${
                       tab === "profile"
                         ? "bg-accent font-semibold text-accent-contrast shadow-xs"
                         : "text-muted hover:text-main"
@@ -357,7 +237,7 @@ export function Hero() {
                   <button
                     type="button"
                     onClick={() => setTab("specs")}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:gap-1.5 sm:px-3.5 sm:text-xs ${
                       tab === "specs"
                         ? "bg-accent font-semibold text-accent-contrast shadow-xs"
                         : "text-muted hover:text-main"
@@ -369,7 +249,7 @@ export function Hero() {
                   <button
                     type="button"
                     onClick={() => setTab("strategy")}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:gap-1.5 sm:px-3.5 sm:text-xs ${
                       tab === "strategy"
                         ? "bg-accent font-semibold text-accent-contrast shadow-xs"
                         : "text-muted hover:text-main"
@@ -380,27 +260,32 @@ export function Hero() {
                   </button>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent">
+                <span className="hidden items-center gap-1.5 rounded-full bg-accent/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent sm:inline-flex">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
                   Open to Work
                 </span>
               </div>
 
               {/* Large Focal Stage Body */}
-              <div className="relative h-[470px] w-full overflow-hidden bg-[#DCEFE5] sm:h-[535px]">
-                {/* Always-loaded High-Resolution Studio Portrait */}
-                <Image
-                  src={PORTFOLIO_DATA.profile.portraitSrc}
-                  alt="Mehvish Bhatti — Web Developer"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 500px"
-                  className={`object-cover object-top transition-all duration-700 ${
-                    tab === "profile"
-                      ? "scale-100 blur-0"
-                      : "scale-105 opacity-25 blur-md"
-                  }`}
-                />
+              <div
+                style={{ transformStyle: "preserve-3d" }}
+                className="relative h-[400px] w-full rounded-b-3xl bg-[#DCEFE5] sm:h-[480px] lg:h-[535px]"
+              >
+                {/* Base Portrait Plane */}
+                <div className="absolute inset-0 overflow-hidden rounded-b-3xl">
+                  <Image
+                    src={PORTFOLIO_DATA.profile.portraitSrc}
+                    alt="Mehvish Bhatti — Web Developer"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className={`object-cover object-top transition-all duration-700 ${
+                      tab === "profile"
+                        ? "scale-100 blur-0"
+                        : "scale-105 opacity-25 blur-md"
+                    }`}
+                  />
+                </div>
 
                 <AnimatePresence mode="wait">
                   {tab === "profile" ? (
@@ -410,7 +295,8 @@ export function Hero() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 14 }}
                       transition={{ duration: 0.3 }}
-                      className="absolute inset-x-4 bottom-4 z-20 rounded-2xl border border-subtle bg-surface/90 p-4 shadow-lg backdrop-blur-md"
+                      style={{ transform: "translateZ(46px)" }}
+                      className="absolute inset-x-4 bottom-4 z-20 rounded-2xl border border-accent/25 bg-surface/92 p-4 shadow-[0_22px_45px_-12px_rgba(0,0,0,0.28)] backdrop-blur-md"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>

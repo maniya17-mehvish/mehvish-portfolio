@@ -110,7 +110,7 @@ export function Navbar() {
 
       <nav
         aria-label="Floating Dock Navigation"
-        className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2"
       >
         <div className="flex items-center gap-1.5 rounded-2xl border border-subtle bg-surface/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl">
           {DOCK_ITEMS.map((item) => {
@@ -150,13 +150,13 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="group flex flex-col items-center gap-1 px-3 py-3 text-main transition-colors hover:bg-accent hover:text-accent-contrast"
+            className="group flex flex-col items-center gap-1 px-2 py-2.5 text-main transition-colors hover:bg-accent hover:text-accent-contrast sm:px-3 sm:py-3"
           >
-            <MessageCircle className="h-5 w-5 text-accent transition-colors group-hover:text-accent-contrast" />
-            <span className="text-[10px] font-bold tracking-tight">
+            <MessageCircle className="h-4 w-4 text-accent transition-colors group-hover:text-accent-contrast sm:h-5 sm:w-5" />
+            <span className="text-[9px] font-bold tracking-tight sm:text-[10px]">
               WhatsApp
             </span>
-            <Plus className="h-3.5 w-3.5 text-muted transition-transform group-hover:rotate-90 group-hover:text-accent-contrast" />
+            <Plus className="h-3 w-3 text-muted transition-transform group-hover:rotate-90 group-hover:text-accent-contrast sm:h-3.5 sm:w-3.5" />
           </a>
 
           <div className="mx-2 h-px bg-subtle" />
@@ -174,20 +174,20 @@ export function Navbar() {
                 : undefined
             }
             aria-label="LinkedIn Profile"
-            className="group flex flex-col items-center gap-1 px-3 py-3 text-main transition-colors hover:bg-accent hover:text-accent-contrast"
+            className="group flex flex-col items-center gap-1 px-2 py-2.5 text-main transition-colors hover:bg-accent hover:text-accent-contrast sm:px-3 sm:py-3"
           >
             <svg
               viewBox="0 0 24 24"
               fill="currentColor"
               aria-hidden="true"
-              className="h-5 w-5 text-accent transition-colors group-hover:text-accent-contrast"
+              className="h-4 w-4 text-accent transition-colors group-hover:text-accent-contrast sm:h-5 sm:w-5"
             >
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
             </svg>
-            <span className="text-[10px] font-bold tracking-tight">
+            <span className="text-[9px] font-bold tracking-tight sm:text-[10px]">
               LinkedIn
             </span>
-            <Plus className="h-3.5 w-3.5 text-muted transition-transform group-hover:rotate-90 group-hover:text-accent-contrast" />
+            <Plus className="h-3 w-3 text-muted transition-transform group-hover:rotate-90 group-hover:text-accent-contrast sm:h-3.5 sm:w-3.5" />
           </a>
         </div>
       </aside>

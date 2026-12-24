@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Code2, Layers, MapPin, Calendar } from "lucide-react";
+import { Code2, Smartphone } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { TechOrbit3D } from "./TechOrbit3D";
 
 function TechBrandIcon({ id }: { id: string }) {
   switch (id) {
@@ -72,20 +73,29 @@ function TechBrandIcon({ id }: { id: string }) {
           <path d="M8.5 8.5h7l-.5 3h-5.5m5.5 0l-.4 3-2.6.9-2.6-.9-.2-1.5" strokeLinecap="round" />
         </svg>
       );
+    case "responsive":
+      return <Smartphone className="h-6 w-6" />;
     default:
       return <Code2 className="h-6 w-6" />;
   }
 }
 
 export function BentoStudio() {
-  const [selectedTech, setSelectedTech] = useState(
-    PORTFOLIO_DATA.technologies[0]
+  const [selectedTechId, setSelectedTechId] = useState(
+    PORTFOLIO_DATA.technologies[0].id
   );
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-  const experiences = PORTFOLIO_DATA.experiences;
+
+  const keycapItems = [
+    ...PORTFOLIO_DATA.technologies.map((t) => ({ id: t.id, name: t.name })),
+    { id: "responsive", name: "Responsive" },
+  ];
 
   return (
-    <section id="bento" className="relative overflow-hidden pt-20 pb-8">
+    <section
+      id="bento"
+      className="relative scroll-mt-16 overflow-hidden pt-20 pb-8"
+    >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -95,19 +105,20 @@ export function BentoStudio() {
           className="mb-12 text-center"
         >
           <h2 className="text-3xl font-extrabold tracking-[0.06em] text-main uppercase sm:text-4xl">
-            Skills &amp; Resume
+            Skills &amp; Stack
           </h2>
           <p className="mt-2 flex items-center justify-center gap-2.5">
             <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase">
               My
             </span>
             <span className="font-script text-2xl font-semibold text-main sm:text-3xl">
-              Capabilities &amp; Experience
+              Technical Arsenal
             </span>
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-12">
+          {/* Left: 3D Mechanical Keycaps Technologies */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -139,27 +150,39 @@ export function BentoStudio() {
                   <Code2 className="h-4 w-4" />
                   Technologies
                 </span>
-                <span className="font-mono text-[11px] text-muted">
-                  Click any skill
-                </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
-                {PORTFOLIO_DATA.technologies.map((tech) => {
-                  const active = selectedTech.id === tech.id;
+              <div
+                style={{ perspective: 900 }}
+                className="mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3"
+              >
+                {keycapItems.map((tech) => {
+                  const active = selectedTechId === tech.id;
                   return (
                     <motion.button
                       key={tech.id}
                       type="button"
-                      whileHover={{ y: -3, scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() => setSelectedTech(tech)}
-                      className={`flex flex-col items-center justify-center gap-2 rounded-xl px-2.5 py-3 font-mono text-[11px] transition-colors ${
+                      whileHover={{
+                        y: active ? 2 : -3,
+                        rotateX: 8,
+                        rotateY: -5,
+                      }}
+                      whileTap={{ y: 4, scale: 0.98 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                      onClick={() => setSelectedTechId(tech.id)}
+                      className={`group relative flex flex-col items-center justify-center gap-2 rounded-2xl border px-2.5 py-4 font-mono text-[11px] transition-all duration-150 select-none ${
                         active
-                          ? "bg-accent font-semibold text-accent-contrast shadow-sm"
-                          : "border border-subtle bg-elevated text-main hover:border-accent"
+                          ? "translate-y-[4px] border-accent bg-accent font-semibold text-accent-contrast shadow-[0_2px_0_0_#064E3B,0_8px_20px_-4px_rgba(16,185,129,0.45)]"
+                          : "border-subtle border-t-white/40 bg-gradient-to-b from-surface to-elevated text-main shadow-[0_6px_0_0_rgba(13,122,86,0.22),0_10px_18px_-6px_rgba(0,0,0,0.12)] hover:border-accent/60 hover:shadow-[0_8px_0_0_rgba(13,122,86,0.28),0_14px_24px_-6px_rgba(13,122,86,0.18)]"
                       }`}
                     >
+                      <span
+                        className={`absolute right-2 top-2 h-1.5 w-1.5 rounded-full transition-all ${
+                          active
+                            ? "bg-white shadow-[0_0_8px_#FFFFFF]"
+                            : "bg-accent/25 group-hover:bg-accent"
+                        }`}
+                      />
                       <TechBrandIcon id={tech.id} />
                       <span>{tech.name}</span>
                     </motion.button>
@@ -168,112 +191,57 @@ export function BentoStudio() {
               </div>
             </div>
 
-            <motion.div
-              key={selectedTech.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="relative z-10 mt-6 rounded-xl border border-subtle bg-elevated p-4"
-            >
-              <p className="font-mono text-xs font-medium text-accent">
-                {selectedTech.name} — {selectedTech.layer}
-              </p>
-              <p className="mt-1.5 text-sm text-muted">
-                {selectedTech.description}
-              </p>
-            </motion.div>
+            {/* Balanced Bottom Architecture Summary Strip */}
+            <div className="relative z-10 mt-6 grid grid-cols-3 gap-2.5 border-t border-subtle pt-5">
+              <div className="rounded-xl bg-elevated p-3">
+                <p className="font-mono text-[10px] text-muted uppercase">
+                  Frontend
+                </p>
+                <p className="mt-1 text-xs font-bold text-main">
+                  React &amp; Next.js
+                </p>
+              </div>
+              <div className="rounded-xl bg-elevated p-3">
+                <p className="font-mono text-[10px] text-muted uppercase">
+                  Backend
+                </p>
+                <p className="mt-1 text-xs font-bold text-main">
+                  Laravel &amp; PHP
+                </p>
+              </div>
+              <div className="rounded-xl bg-elevated p-3">
+                <p className="font-mono text-[10px] text-muted uppercase">
+                  CMS &amp; UI
+                </p>
+                <p className="mt-1 text-xs font-bold text-accent">
+                  WP &amp; Elementor
+                </p>
+              </div>
+            </div>
           </motion.div>
 
+          {/* Right: Interactive 3D Stack Orbit */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.08 }}
-            whileHover={{ y: -3 }}
-            className="flex flex-col justify-between rounded-2xl border border-subtle bg-surface p-6 shadow-xs transition-shadow hover:shadow-md md:col-span-5"
+            className="flex flex-col justify-between rounded-2xl border border-subtle bg-surface p-6 shadow-xs md:col-span-5"
           >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
-                  <Briefcase className="h-4 w-4" />
-                  Experience
-                </span>
-                <span className="rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-accent">
-                  3.5+ Years
-                </span>
-              </div>
-
-              <div className="mt-5 space-y-4">
-                {experiences.map((item) => (
-                  <div
-                    key={item.id}
-                    className="relative border-l-2 border-subtle pl-4 transition-colors hover:border-accent"
-                  >
-                    <span
-                      className={`absolute -left-[5px] top-1.5 h-2 w-2 rounded-full ${
-                        item.isCurrent ? "bg-accent" : "bg-muted/40"
-                      }`}
-                    />
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-main">
-                        {item.role}
-                      </h3>
-                      {item.isCurrent && (
-                        <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[9px] font-semibold text-accent uppercase">
-                          Present
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-xs font-medium text-accent">
-                      {item.company} · {item.type}
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                        {item.period}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {item.location}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.14 }}
-            className="rounded-2xl border border-subtle bg-surface p-6 shadow-xs md:col-span-12"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="mb-2 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
-                <Layers className="h-4 w-4" />
-                What I Build
+                <Code2 className="h-4 w-4" />
+                3D Stack Orbit
               </span>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Custom Website Development",
-                  "WordPress & Elementor",
-                  "React.js & Next.js Apps",
-                  "Laravel Platforms",
-                  "Website Redesign",
-                  "Responsive UI & Optimization",
-                ].map((srv) => (
-                  <motion.span
-                    key={srv}
-                    whileHover={{ y: -2 }}
-                    className="rounded-lg border border-subtle bg-elevated px-3 py-1.5 text-xs font-medium text-main"
-                  >
-                    {srv}
-                  </motion.span>
-                ))}
-              </div>
+              <span className="font-mono text-[10px] text-muted uppercase">
+                Interactive Sphere
+              </span>
             </div>
+            <TechOrbit3D
+              activeTechName={
+                keycapItems.find((k) => k.id === selectedTechId)?.name
+              }
+            />
           </motion.div>
         </div>
       </div>
@@ -282,7 +250,7 @@ export function BentoStudio() {
         aria-hidden="true"
         className="pointer-events-none relative z-0 -mt-5 text-center font-script text-[6.5rem] leading-none font-bold tracking-tight text-main/[0.055] select-none sm:text-[11rem]"
       >
-        Experience
+        Skills
       </div>
     </section>
   );

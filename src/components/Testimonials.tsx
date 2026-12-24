@@ -1,9 +1,147 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { UserRound } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+type TestimonialItem = (typeof PORTFOLIO_DATA.testimonials)[number];
+
+function TestimonialCard3D({
+  item,
+  idx,
+  isActive,
+  onSelect,
+}: {
+  item: TestimonialItem;
+  idx: number;
+  isActive: boolean;
+  onSelect: () => void;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 240, damping: 22 });
+  const sy = useSpring(my, { stiffness: 240, damping: 22 });
+
+  const rotateX = useTransform(sy, [-0.5, 0.5], [10, -10]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], [-10, 10]);
+
+  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+    setGlare({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+    setGlare((g) => ({ ...g, active: false }));
+  };
+
+  return (
+    <div style={{ perspective: 1000 }}>
+      <motion.article
+        ref={cardRef}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, delay: idx * 0.08 }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        onClick={onSelect}
+        className={`group relative flex h-full cursor-pointer flex-col justify-between rounded-3xl border bg-surface p-6 shadow-xs transition-colors duration-300 ${
+          isActive
+            ? "border-accent shadow-[0_24px_55px_-15px_rgba(13,122,86,0.24)]"
+            : "border-subtle hover:border-accent/50"
+        }`}
+      >
+        {/* 3D Specular Light Glare */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-3xl transition-opacity duration-300"
+          style={{
+            opacity: glare.active ? 1 : 0,
+            background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, rgba(16, 185, 129, 0.14), transparent 70%)`,
+          }}
+        />
+
+        <div style={{ transformStyle: "preserve-3d" }}>
+          {/* Top Visual Frame with Cutout Quote Notch */}
+          <div
+            style={{ transform: "translateZ(18px)" }}
+            className="relative mb-6 h-44 w-full overflow-hidden rounded-2xl bg-elevated shadow-inner"
+          >
+            {/* Cutout Corner Quote Notch */}
+            <div className="absolute left-0 top-0 z-10 flex h-14 w-16 items-center justify-center rounded-br-2xl bg-surface shadow-xs">
+              <svg
+                viewBox="0 0 32 24"
+                className="h-6 w-7 text-accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                aria-hidden="true"
+              >
+                <path d="M12 6a5 5 0 1 0-5 5c0 3.5-2 6-5 7M28 6a5 5 0 1 0-5 5c0 3.5-2 6-5 7" />
+              </svg>
+            </div>
+
+            {/* Editable Avatar / Client Visual Placeholder */}
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 pt-4 text-muted">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-subtle bg-surface text-accent shadow-sm transition-transform duration-300 group-hover:scale-110">
+                <UserRound className="h-7 w-7" />
+              </div>
+              <span className="font-mono text-[10px] tracking-wider uppercase">
+                Client Photo {item.initials} (Editable)
+              </span>
+            </div>
+          </div>
+
+          {/* Quote Text */}
+          <p
+            style={{ transform: "translateZ(12px)" }}
+            className="text-sm leading-relaxed text-muted"
+          >
+            {item.quote}
+          </p>
+        </div>
+
+        {/* Bottom Author & 4x4 Dot Matrix lifted in Z-space */}
+        <div
+          style={{ transform: "translateZ(26px)" }}
+          className="mt-8 flex items-end justify-between gap-4 pt-4"
+        >
+          <div>
+            <h3 className="text-base font-bold text-main">{item.name}</h3>
+            <p className="mt-0.5 text-xs text-muted">{item.role}</p>
+          </div>
+
+          {/* 4x4 Hollow Circle Dot Grid */}
+          <div
+            aria-hidden="true"
+            className="grid grid-cols-4 gap-1.5 opacity-65 transition-opacity group-hover:opacity-100"
+          >
+            {Array.from({ length: 16 }).map((_, dotIdx) => (
+              <span
+                key={dotIdx}
+                className="h-1.5 w-1.5 rounded-full border border-main/50"
+              />
+            ))}
+          </div>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
 
 export function Testimonials() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -43,84 +181,17 @@ export function Testimonials() {
           </p>
         </motion.div>
 
-        {/* 3-Column Reference Card Grid */}
+        {/* 3-Column 3D Depth Card Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PORTFOLIO_DATA.testimonials.map((item, idx) => {
-            const isActive = idx === activeIdx;
-            return (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
-                onClick={() => setActiveIdx(idx)}
-                className={`group relative flex cursor-pointer flex-col justify-between rounded-3xl border bg-surface p-6 shadow-xs transition-all duration-300 ${
-                  isActive
-                    ? "border-accent shadow-[0_20px_50px_-15px_rgba(13,122,86,0.18)]"
-                    : "border-subtle hover:border-accent/50"
-                }`}
-              >
-                <div>
-                  {/* Top Visual Frame with Cutout Quote Notch */}
-                  <div className="relative mb-6 h-44 w-full overflow-hidden rounded-2xl bg-elevated">
-                    {/* Cutout Corner Quote Notch */}
-                    <div className="absolute left-0 top-0 z-10 flex h-14 w-16 items-center justify-center rounded-br-2xl bg-surface">
-                      <svg
-                        viewBox="0 0 32 24"
-                        className="h-6 w-7 text-accent"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 6a5 5 0 1 0-5 5c0 3.5-2 6-5 7M28 6a5 5 0 1 0-5 5c0 3.5-2 6-5 7" />
-                      </svg>
-                    </div>
-
-                    {/* Editable Avatar / Client Visual Placeholder */}
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 pt-4 text-muted">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-subtle bg-surface text-accent shadow-xs">
-                        <UserRound className="h-7 w-7" />
-                      </div>
-                      <span className="font-mono text-[10px] tracking-wider uppercase">
-                        Client Photo {item.initials} (Editable)
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Quote Text */}
-                  <p className="text-sm leading-relaxed text-muted">
-                    {item.quote}
-                  </p>
-                </div>
-
-                {/* Bottom Author & 4x4 Dot Matrix */}
-                <div className="mt-8 flex items-end justify-between gap-4 pt-4">
-                  <div>
-                    <h3 className="text-base font-bold text-main">
-                      {item.name}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-muted">{item.role}</p>
-                  </div>
-
-                  {/* 4x4 Hollow Circle Dot Grid */}
-                  <div
-                    aria-hidden="true"
-                    className="grid grid-cols-4 gap-1.5 opacity-65 transition-opacity group-hover:opacity-100"
-                  >
-                    {Array.from({ length: 16 }).map((_, dotIdx) => (
-                      <span
-                        key={dotIdx}
-                        className="h-1.5 w-1.5 rounded-full border border-main/50"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
+          {PORTFOLIO_DATA.testimonials.map((item, idx) => (
+            <TestimonialCard3D
+              key={item.id}
+              item={item}
+              idx={idx}
+              isActive={idx === activeIdx}
+              onSelect={() => setActiveIdx(idx)}
+            />
+          ))}
         </div>
 
         {/* Connected Carousel Indicator Dots */}
