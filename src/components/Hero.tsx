@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { LiquidGlass3D } from "./LiquidGlass3D";
+import { MagneticButton } from "./MagneticButton";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -63,7 +64,7 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="dot-grid relative flex min-h-[94vh] items-center overflow-hidden pt-24 pb-16"
+      className="dot-grid relative flex min-h-[94vh] items-center overflow-hidden pt-24 pb-24"
     >
       <LiquidGlass3D />
 
@@ -77,12 +78,12 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-1 text-center font-script text-[5.5rem] font-bold tracking-tight text-main/[0.055] select-none sm:text-[10rem]"
+        className="pointer-events-none absolute inset-x-0 bottom-6 text-center font-script text-[4.5rem] leading-none font-bold tracking-tight text-main/[0.055] select-none sm:bottom-8 sm:text-[8.5rem] lg:text-[9.5rem]"
       >
         Web Developer
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Kinetic Masked Entrance */}
           <motion.div style={{ y: leftY }} className="lg:col-span-6">
@@ -96,7 +97,7 @@ export function Hero() {
               <span>Web Developer • React, Next.js, Laravel &amp; WordPress</span>
             </motion.div>
 
-            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-main sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-main sm:text-5xl lg:text-[3.15rem] xl:text-[3.4rem]">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={{ y: "110%" }}
@@ -106,7 +107,7 @@ export function Hero() {
                     delay: 0.82,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="block"
+                  className="block lg:whitespace-nowrap"
                 >
                   Building clean, fast &amp;
                 </motion.span>
@@ -142,49 +143,20 @@ export function Hero() {
               transition={{ duration: 0.65, delay: 1.15 }}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+              <MagneticButton
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-contrast shadow-md transition-colors hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-accent-contrast shadow-md transition-all hover:bg-accent-hover hover:shadow-[0_12px_28px_-6px_rgba(13,122,86,0.45)]"
               >
                 <span>Explore Projects</span>
-                <ArrowRight className="h-4 w-4" />
-              </motion.a>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </MagneticButton>
 
-              <motion.a
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+              <MagneticButton
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-subtle bg-surface px-6 py-3.5 text-sm font-semibold text-main transition-colors hover:border-accent"
+                className="inline-flex items-center gap-2 rounded-xl border border-subtle bg-surface px-6 py-3.5 text-sm font-semibold text-main transition-all hover:border-accent hover:shadow-[0_10px_24px_-8px_rgba(13,122,86,0.22)]"
               >
                 <span>Contact Me</span>
-              </motion.a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1.25 }}
-              className="mt-8 flex flex-wrap items-center gap-2 pt-2"
-            >
-              <span className="mr-2 font-mono text-[11px] text-muted">
-                Quick Jump:
-              </span>
-              {[
-                { label: "Strategy", href: "#strategy" },
-                { label: "Tech Stack", href: "#bento" },
-                { label: "Projects", href: "#projects" },
-                { label: "Contact", href: "#contact" },
-              ].map((chip) => (
-                <a
-                  key={chip.label}
-                  href={chip.href}
-                  className="rounded-lg border border-subtle bg-surface px-3 py-1 font-mono text-xs text-muted transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-                >
-                  {chip.label}
-                </a>
-              ))}
+              </MagneticButton>
             </motion.div>
           </motion.div>
 

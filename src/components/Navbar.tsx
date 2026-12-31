@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Home,
   LayoutGrid,
@@ -26,9 +27,33 @@ export function Navbar() {
   const [timeStr, setTimeStr] = useState("");
   const [isDark, setIsDark] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const [activeHref, setActiveHref] = useState("#home");
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 300);
+    const onScroll = () => {
+      setShowTop(window.scrollY > 300);
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveHref("#contact");
+        return;
+      }
+
+      const threshold = window.innerHeight * 0.42;
+      let current = "#home";
+      for (const item of DOCK_ITEMS) {
+        const el = document.querySelector(item.href);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            current = item.href;
+          }
+        }
+      }
+      setActiveHref(current);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     const raf = requestAnimationFrame(() => {
@@ -55,8 +80,14 @@ export function Navbar() {
     };
     update();
     const id = setInterval(update, 30000);
+    const onThemeEvent = (e: Event) => {
+      const custom = e as CustomEvent<boolean>;
+      setIsDark(Boolean(custom.detail));
+    };
+    window.addEventListener("theme-changed", onThemeEvent);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("theme-changed", onThemeEvent);
       cancelAnimationFrame(raf);
       clearInterval(id);
     };
@@ -77,7 +108,7 @@ export function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-40 border-b border-subtle bg-page/85 backdrop-blur-md transition-colors">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
           <a
             href="#home"
             aria-label="Mehvish Bhatti — Home"
@@ -112,15 +143,28 @@ export function Navbar() {
         aria-label="Floating Dock Navigation"
         className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2"
       >
-        <div className="flex items-center gap-1.5 rounded-2xl border border-subtle bg-surface/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+        <div className="flex items-center gap-1 rounded-2xl border border-subtle bg-surface/95 p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl">
           {DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
+            const isActive = activeHref === item.href;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-muted transition-all hover:bg-accent hover:text-accent-contrast"
+                onClick={() => setActiveHref(item.href)}
+                className={`relative z-10 flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors duration-200 ${
+                  isActive
+                    ? "text-accent-contrast"
+                    : "text-muted hover:text-main"
+                }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="dock-active-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-xl bg-accent shadow-sm"
+                  />
+                )}
                 <Icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{item.label}</span>
               </a>

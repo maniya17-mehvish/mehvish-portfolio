@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { UserRound } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -95,15 +96,25 @@ function TestimonialCard3D({
               </svg>
             </div>
 
-            {/* Editable Avatar / Client Visual Placeholder */}
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 pt-4 text-muted">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-subtle bg-surface text-accent shadow-sm transition-transform duration-300 group-hover:scale-110">
-                <UserRound className="h-7 w-7" />
+            {/* Client Photo or Editable Placeholder */}
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={item.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 pt-4 text-muted">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-subtle bg-surface text-accent shadow-sm transition-transform duration-300 group-hover:scale-110">
+                  <UserRound className="h-7 w-7" />
+                </div>
+                <span className="font-mono text-[10px] tracking-wider uppercase">
+                  Client Photo {item.initials} (Editable)
+                </span>
               </div>
-              <span className="font-mono text-[10px] tracking-wider uppercase">
-                Client Photo {item.initials} (Editable)
-              </span>
-            </div>
+            )}
           </div>
 
           {/* Quote Text */}
@@ -159,7 +170,7 @@ export function Testimonials() {
         Reviews
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
         {/* Centered Reference-Style Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

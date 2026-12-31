@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Copy, Check, Send } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { MagneticButton } from "./MagneticButton";
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -33,9 +34,9 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden pt-20 pb-28">
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-subtle bg-surface p-6 shadow-xs sm:p-10 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-5">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
+        <div className="grid grid-cols-1 gap-8 rounded-3xl border border-subtle bg-surface p-6 shadow-xs sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="flex flex-col justify-center lg:col-span-5">
             <div>
               <p className="font-mono text-xs tracking-wider text-accent uppercase">
                 Get in Touch
@@ -95,22 +96,7 @@ export function Contact() {
                     )}
                   </button>
                 </div>
-
-                <div className="flex items-center gap-3 rounded-xl border border-subtle bg-elevated p-3.5 text-sm text-muted">
-                  <MapPin className="h-4 w-4 shrink-0 text-accent" />
-                  <span>{PORTFOLIO_DATA.contact.location}</span>
-                </div>
               </div>
-            </div>
-
-            <div className="mt-6">
-              <a
-                href={PORTFOLIO_DATA.contact.linkedinUrl}
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-              >
-                <span>{PORTFOLIO_DATA.contact.linkedinLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
 
@@ -161,9 +147,9 @@ export function Contact() {
             />
 
             <div className="flex items-center gap-4">
-              <button
+              <MagneticButton
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast transition-colors hover:bg-accent-hover"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-sm transition-all hover:bg-accent-hover hover:shadow-[0_12px_28px_-6px_rgba(13,122,86,0.45)]"
               >
                 {sent ? (
                   <>
@@ -173,10 +159,10 @@ export function Contact() {
                 ) : (
                   <>
                     <span>Send Message</span>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </>
                 )}
-              </button>
+              </MagneticButton>
               {sent && (
                 <span className="font-mono text-xs text-accent">
                   Message received!

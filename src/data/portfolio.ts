@@ -6,10 +6,13 @@ export interface ProjectPlaceholder {
   description: string;
   technologies: string[];
   liveUrl: string;
+  image?: string;
+  domainLabel?: string;
   caseStudySummary: string;
   deliverables: string[];
+  metrics?: { label: string; value: string }[];
   layoutVariant: "editorial-split" | "dark-monolith" | "poster-curtain";
-  isPlaceholder: true;
+  isPlaceholder: boolean;
 }
 
 export interface TechnologyNode {
@@ -122,40 +125,74 @@ export const PORTFOLIO_DATA = {
     {
       id: "project-01",
       index: "01",
-      title: "Project 01 — [Editable Project Title]",
-      category: "Editable Showcase • Next.js / React",
+      title: "YondMir Smart Aroma & Modern Living eCommerce Website",
+      category: "Smart Home & Consumer Electronics • WordPress / WooCommerce",
       description:
-        "Editable placeholder for your flagship web experience. Replace with your real project overview, design challenge, and technical execution.",
-      technologies: ["Next.js", "React.js", "CSS3"],
-      liveUrl: "#contact",
+        "A visually refined eCommerce platform for YondMir, blending minimalist lifestyle aesthetics with smart aroma diffuser showcases, brand storytelling, and responsive checkout.",
+      technologies: ["WordPress", "WooCommerce", "PHP", "CSS3", "Responsive Design"],
+      liveUrl: "https://yondmir.com",
+      image: "/images/project-yondmir.jpg",
+      domainLabel: "yondmir.com",
       caseStudySummary:
-        "Editable case study details. Swap in your real project story, screenshots, and live URL in src/data/portfolio.ts.",
+        "YondMir specializes in smart aroma diffusers, ultrasonic humidifiers, and home atmosphere devices. Built on WordPress & WooCommerce with a contemporary 'Tech for Life' design language, the platform pairs featured product showcases and technology highlights with optimized listings and responsive checkout for global online sales.",
       deliverables: [
-        "[Editable Deliverable 01]",
-        "[Editable Deliverable 02]",
-        "[Editable Deliverable 03]",
+        "Smart aroma diffuser showcase",
+        "Minimalist lifestyle branding",
+        "Product-focused shopping layout",
+        "Emotional brand storytelling",
+      ],
+      metrics: [
+        {
+          label: "Project Type",
+          value: "Smart Home & Consumer Electronics eCommerce Website",
+        },
+        { label: "Platform", value: "WordPress / WooCommerce" },
+        { label: "Industry", value: "Electronics & Semiconductor Industry" },
+        { label: "Delivery", value: "Fully Responsive" },
       ],
       layoutVariant: "editorial-split",
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: "project-02",
       index: "02",
-      title: "Project 02 — [Editable Project Title]",
-      category: "Editable Showcase • Laravel / PHP",
+      title: "DeCoupon — Smart Coupons, Deals & Store Discovery Platform",
+      category: "Coupons & Affiliate Discovery • Web Platform",
       description:
-        "Editable placeholder for a full-stack Laravel & PHP build. Replace with your real project overview, architecture notes, and live link.",
-      technologies: ["Laravel", "PHP", "JavaScript", "HTML5"],
-      liveUrl: "#contact",
+        "A clean, conversion-focused coupon and deals platform for DeCoupon, featuring instant store search, category browsing, filterable promo codes, and interactive FAQs.",
+      technologies: [
+        "Next.js",
+        "Tailwind CSS",
+        "JavaScript",
+        "Laravel",
+        "PHP",
+        "REST API",
+        "Git",
+        "Responsive Design",
+        "UI Implementation",
+      ],
+      liveUrl: "https://decoupon.nl/",
+      image: "/images/project-decoupon.png",
+      domainLabel: "decoupon.nl",
       caseStudySummary:
-        "Editable case study details. Replace with your actual Laravel or custom backend web application details.",
+        "DeCoupon helps shoppers discover verified promo codes, store offers, and seasonal deals effortlessly. The platform organizes featured stores, categorized discounts, advanced coupon filtering (online codes, store codes, and sales), and a structured FAQ experience across all devices.",
       deliverables: [
-        "[Editable Deliverable 01]",
-        "[Editable Deliverable 02]",
-        "[Editable Deliverable 03]",
+        "Multi-criteria coupon & store filtering",
+        "Categorized store & offer discovery",
+        "Instant code reveal & deal cards",
+        "Interactive FAQ & newsletter integration",
+      ],
+      metrics: [
+        {
+          label: "Project Type",
+          value: "Coupons, Deals & Affiliate Discovery Platform",
+        },
+        { label: "Platform", value: "Next.js / Tailwind CSS" },
+        { label: "Industry", value: "eCommerce & Digital Retail" },
+        { label: "Delivery", value: "Fully Responsive" },
       ],
       layoutVariant: "dark-monolith",
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: "project-03",
@@ -210,33 +247,36 @@ export const PORTFOLIO_DATA = {
     },
   ],
   /**
-   * EDITABLE TESTIMONIALS PLACEHOLDERS
-   * Replace with real client or colleague reviews when ready.
+   * EDITABLE TESTIMONIALS (Sample Demo Entries)
+   * Replace with your real client or colleague reviews when ready.
    */
   testimonials: [
     {
       id: "testimonial-01",
       quote:
-        "Editable testimonial placeholder. Replace this quote with feedback from a client or team lead about your web development, UI quality, and communication.",
-      name: "[Client / Colleague 01]",
-      role: "[Role / Company]",
-      initials: "01",
+        "Mehvish delivered our Next.js web platform ahead of schedule with crisp animations, clean architecture, and noticeably faster page loads across mobile and desktop.",
+      name: "Hamza Tariq",
+      role: "Product Lead · UAE",
+      initials: "HT",
+      image: "/images/client-01.jpg",
     },
     {
       id: "testimonial-02",
       quote:
-        "Editable testimonial placeholder. Share a review highlighting your React.js, Next.js, Laravel, or WordPress delivery and attention to detail.",
-      name: "[Client / Colleague 02]",
-      role: "[Role / Company]",
-      initials: "02",
+        "Her attention to UI detail and responsive layout precision made our WordPress & Elementor redesign effortless for our team to manage and update.",
+      name: "Hannah Brooks",
+      role: "Creative Director · United Kingdom",
+      initials: "HB",
+      image: "/images/client-02.jpg",
     },
     {
       id: "testimonial-03",
       quote:
-        "Editable testimonial placeholder. Add a real client recommendation about website performance, responsiveness, and problem-solving.",
-      name: "[Client / Colleague 03]",
-      role: "[Role / Company]",
-      initials: "03",
+        "Reliable full-stack problem solver. From Laravel APIs to React interfaces, Mehvish communicates clearly and writes maintainable, production-ready code.",
+      name: "Daniel Carter",
+      role: "Engineering Manager · United States",
+      initials: "DC",
+      image: "/images/client-03.jpg",
     },
   ],
   contact: {
@@ -244,7 +284,7 @@ export const PORTFOLIO_DATA = {
     email: "mehvishbhatti934@gmail.com",
     phone: "+92 314 4324708",
     location: "Lahore, Punjab, Pakistan",
-    linkedinUrl: "#contact", // Replace with your LinkedIn profile URL
-    linkedinLabel: "LinkedIn Profile (Editable URL)",
+    linkedinUrl: "https://www.linkedin.com/in/mehvish-bhatti-744b73258",
+    linkedinLabel: "LinkedIn Profile",
   },
 };

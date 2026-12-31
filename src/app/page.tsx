@@ -12,6 +12,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { Projects } from "@/components/Projects";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
@@ -30,6 +31,7 @@ export default function HomePage() {
         <Testimonials />
         <Contact />
       </main>
+      <Footer />
     </SmoothScroll>
   );
 }

@@ -17,7 +17,7 @@ export function ExperienceSection() {
       id="experience"
       className="relative scroll-mt-16 overflow-hidden pt-20 pb-8"
     >
-      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

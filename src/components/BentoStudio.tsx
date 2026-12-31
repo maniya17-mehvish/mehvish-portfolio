@@ -96,7 +96,7 @@ export function BentoStudio() {
       id="bento"
       className="relative scroll-mt-16 overflow-hidden pt-20 pb-8"
     >
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-14 2xl:max-w-[1380px] 2xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -228,13 +228,10 @@ export function BentoStudio() {
             transition={{ duration: 0.6, delay: 0.08 }}
             className="flex flex-col justify-between rounded-2xl border border-subtle bg-surface p-6 shadow-xs md:col-span-5"
           >
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex items-center">
               <span className="inline-flex items-center gap-2 font-mono text-xs text-accent">
                 <Code2 className="h-4 w-4" />
-                3D Stack Orbit
-              </span>
-              <span className="font-mono text-[10px] text-muted uppercase">
-                Interactive Sphere
+                Tech Ecosystem
               </span>
             </div>
             <TechOrbit3D
