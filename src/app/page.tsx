@@ -13,6 +13,7 @@ import { Projects } from "@/components/Projects";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { PortfolioAgent } from "@/components/PortfolioAgent";
 
 export default function HomePage() {
   return (
@@ -32,6 +33,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <PortfolioAgent />
     </SmoothScroll>
   );
 }
